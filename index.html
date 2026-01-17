@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Projects - Error Handling & Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .mini-project {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .mini-project h2 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .mini-project h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: normal;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px 5px 5px 0;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button.secondary {
+            background: #6c757d;
+        }
+
+        button.danger {
+            background: #dc3545;
+        }
+
+        button.success {
+            background: #28a745;
+        }
+
+        .error-message {
+            background: #ffe6e6;
+            color: #dc3545;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .success-message {
+            background: #e6ffe6;
+            color: #28a745;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .log-display {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .log-display .error {
+            color: #ff6b6b;
+        }
+
+        .log-display .warn {
+            color: #ffc107;
+        }
+
+        .log-display .info {
+            color: #17a2b8;
+        }
+
+        .log-display .log {
+            color: #00ff00;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-bottom: 1px solid #333;
+        }
+
+        .calculator-display {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 8px;
+            margin: 0;
+        }
+
+        .calc-btn.operator {
+            background: #ff9500;
+        }
+
+        .calc-btn.equal {
+            background: #28a745;
+        }
+
+        .calc-btn.clear {
+            background: #dc3545;
+        }
+
+        .storage-list {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .storage-item {
+            padding: 8px;
+            background: white;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            font-size: 12px;
+            border-left: 3px solid #667eea;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .badge-error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Mini Projects - Error Handling & Validation</h1>
+
+    <div class="container">
+        <!-- Mini Project 1: User Registration Form -->
+        <div class="mini-project">
+            <h2>Mini Project 1</h2>
+            <h3>User Registration Form with Validation & Error Handling</h3>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="reg-username" placeholder="Enter username (min 3 chars)">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" placeholder="Enter valid email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Enter password (min 6 chars)">
+            </div>
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="reg-age" placeholder="Enter age (18-100)">
+            </div>
+
+            <button onclick="registerUser()">Register</button>
+            <button class="secondary" onclick="clearRegForm()">Clear</button>
+
+            <div id="reg-error" class="error-message"></div>
+            <div id="reg-success" class="success-message"></div>
+        </div>
+
+        <!-- Mini Project 2: API Response Logger -->
+        <div class="mini-project">
+            <h2>Mini Project 2</h2>
+            <h3>API Response Logger with LocalStorage</h3>
+
+            <div class="form-group">
+                <label>API Endpoint</label>
+                <select id="api-endpoint">
+                    <option value="https://jsonplaceholder.typicode.com/users/1">Get User 1</option>
+                    <option value="https://jsonplaceholder.typicode.com/posts/1">Get Post 1</option>
+                    <option value="https://jsonplaceholder.typicode.com/invalid">Invalid Endpoint</option>
+                    <option value="https://invalid-api-url-test.com/data">Unreachable API</option>
+                </select>
+            </div>
+
+            <button onclick="fetchAPI()">Fetch Data</button>
+            <button class="secondary" onclick="viewStoredLogs()">View Logs</button>
+            <button class="danger" onclick="clearAPILogs()">Clear Logs</button>
+
+            <div id="api-log" class="log-display">
+                <div class="log-entry">Ready to fetch API data...</div>
+            </div>
+        </div>
+
+        <!-- Mini Project 3: Calculator with Error Handling -->
+        <div class="mini-project">
+            <h2>Mini Project 3</h2>
+            <h3>Calculator with Error Handling (Division by Zero)</h3>
+
+            <div class="calculator-display" id="calc-display">0</div>
+
+            <div class="calc-buttons">
+                <button class="calc-btn clear" onclick="calcClear()">C</button>
+                <button class="calc-btn" onclick="calcDelete()">DEL</button>
+                <button class="calc-btn" onclick="calcInput('%')">%</button>
+                <button class="calc-btn operator" onclick="calcInput('/')">/</button>
+
+                <button class="calc-btn" onclick="calcInput('7')">7</button>
+                <button class="calc-btn" onclick="calcInput('8')">8</button>
+                <button class="calc-btn" onclick="calcInput('9')">9</button>
+                <button class="calc-btn operator" onclick="calcInput('*')">×</button>
+
+                <button class="calc-btn" onclick="calcInput('4')">4</button>
+                <button class="calc-btn" onclick="calcInput('5')">5</button>
+                <button class="calc-btn" onclick="calcInput('6')">6</button>
+                <button class="calc-btn operator" onclick="calcInput('-')">-</button>
+
+                <button class="calc-btn" onclick="calcInput('1')">1</button>
+                <button class="calc-btn" onclick="calcInput('2')">2</button>
+                <button class="calc-btn" onclick="calcInput('3')">3</button>
+                <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+
+                <button class="calc-btn" onclick="calcInput('0')">0</button>
+                <button class="calc-btn" onclick="calcInput('.')">.</button>
+                <button class="calc-btn equal" onclick="calcEqual()" style="grid-column: span 2">=</button>
+            </div>
+
+            <div id="calc-error" class="error-message"></div>
+        </div>
+
+        <!-- Mini Project 4: Debugging Dashboard -->
+        <div class="mini-project">
+            <h2>Mini Project 4</h2>
+            <h3>Debugging Dashboard with console.error() & LocalStorage</h3>
+
+            <div class="form-group">
+                <label>Log Type</label>
+                <select id="debug-type">
+                    <option value="log">console.log</option>
+                    <option value="info">console.info</option>
+                    <option value="warn">console.warn</option>
+                    <option value="error">console.error</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <input type="text" id="debug-message" placeholder="Enter debug message">
+            </div>
+
+            <button onclick="addDebugLog()">Add Log</button>
+            <button class="success" onclick="simulateError()">Simulate Error</button>
+            <button class="danger" onclick="clearDebugLogs()">Clear All</button>
+
+            <div id="debug-display" class="log-display">
+                <div class="log-entry">Debug console ready...</div>
+            </div>
+        </div>
+
+        <!-- Mini Project 5: Form Validator with Custom Errors -->
+        <div class="mini-project">
+            <h2>Mini Project 5</h2>
+            <h3>Form Validator with Custom Errors (InvalidEmailError, WeakPasswordError)</h3>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" id="custom-email" placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="custom-password" placeholder="Enter strong password">
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="custom-confirm" placeholder="Confirm password">
+            </div>
+
+            <button onclick="validateCustomForm()">Validate</button>
+            <button class="secondary" onclick="clearCustomForm()">Clear</button>
+
+            <div id="custom-error" class="error-message"></div>
+            <div id="custom-success" class="success-message"></div>
+
+            <div class="storage-list" id="validation-history">
+                <strong>Validation History:</strong>
+            </div>
+        </div>
+
+        <!-- Mini Project 6: Error Logging System -->
+        <div class="mini-project">
+            <h2>Mini Project 6</h2>
+            <h3>Error Logging System (Console Dashboard)</h3>
+
+            <div class="form-group">
+                <label>Test Scenario</label>
+                <select id="error-scenario">
+                    <option value="undefined">Access Undefined Variable</option>
+                    <option value="typeerror">Type Error (null.property)</option>
+                    <option value="rangeerror">Range Error (Invalid Array)</option>
+                    <option value="syntaxerror">JSON Parse Error</option>
+                    <option value="custom">Custom Application Error</option>
+                </select>
+            </div>
+
+            <button onclick="triggerError()">Trigger Error</button>
+            <button class="success" onclick="viewErrorStats()">View Stats</button>
+            <button class="danger" onclick="clearErrorLogs()">Clear Logs</button>
+
+            <div id="error-stats" style="margin-top: 10px; font-size: 14px;">
+                <span class="badge badge-error">Errors: <span id="error-count">0</span></span>
+                <span class="badge badge-warning">Warnings: <span id="warn-count">0</span></span>
+                <span class="badge badge-success">Success: <span id="success-count">0</span></span>
+            </div>
+
+            <div id="error-log" class="log-display">
+                <div class="log-entry">Error logging system initialized...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== Mini Project 1: User Registration Form ====================
+        function registerUser() {
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const age = document.getElementById('reg-age').value;
+
+            const errorDiv = document.getElementById('reg-error');
+            const successDiv = document.getElementById('reg-success');
+
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            try {
+                // Username validation
+                if (!username || username.length < 3) {
+                    throw new Error('Username must be at least 3 characters long');
+                }
+
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    throw new Error('Please enter a valid email address');
+                }
+
+                // Password validation
+                if (!password || password.length < 6) {
+                    throw new Error('Password must be at least 6 characters long');
+                }
+
+                // Age validation
+                const ageNum = parseInt(age);
+                if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+                    throw new Error('Age must be between 18 and 100');
+                }
+
+                // Success - Store in localStorage
+                const userData = {
+                    username,
+                    email,
+                    age: ageNum,
+                    registeredAt: new Date().toISOString()
+                };
+
+                const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+                users.push(userData);
+                localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+                successDiv.textContent = `Registration successful! Welcome, ${username}!`;
+                successDiv.style.display = 'block';
+                console.log('User registered:', userData);
+
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+                console.error('Registration error:', error.message);
+            }
+        }
+
+        function clearRegForm() {
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-email').value = '';
+            document.getElementById('reg-password').value = '';
+            document.getElementById('reg-age').value = '';
+            document.getElementById('reg-error').style.display = 'none';
+            document.getElementById('reg-success').style.display = 'none';
+        }
+
+        // ==================== Mini Project 2: API Response Logger ====================
+        async function fetchAPI() {
+            const endpoint = document.getElementById('api-endpoint').value;
+            const logDiv = document.getElementById('api-log');
+
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<div class="log-entry info">[${timestamp}] Fetching: ${endpoint}</div>`;
+
+            try {
+                const response = await fetch(endpoint);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+
+                // Log success
+                logDiv.innerHTML += `<div class="log-entry log">[${timestamp}] SUCCESS: Data received</div>`;
+                logDiv.innerHTML += `<div class="log-entry">${JSON.stringify(data).substring(0, 100)}...</div>`;
+
+                // Store in localStorage
+                const apiLogs = JSON.parse(localStorage.getItem('apiLogs') || '[]');
+                apiLogs.push({
+                    endpoint,
+                    status: 'success',
+                    timestamp: new Date().toISOString(),
+                    dataPreview: JSON.stringify(data).substring(0, 50)
+                });
+                localStorage.setItem('apiLogs', JSON.stringify(apiLogs));
+
+                console.log('API Success:', data);
+
+            } catch (error) {
+                logDiv.innerHTML += `<div class="log-entry error">[${timestamp}] ERROR: ${error.message}</div>`;
+
+                // Store error in localStorage
+                const apiLogs = JSON.parse(localStorage.getItem('apiLogs') || '[]');
+                apiLogs.push({
+                    endpoint,
+                    status: 'error',
+                    error: error.message,
+                    timestamp: new Date().toISOString()
+                });
+                localStorage.setItem('apiLogs', JSON.stringify(apiLogs));
+
+                console.error('API Error:', error.message);
+            }
+
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function viewStoredLogs() {
+            const logDiv = document.getElementById('api-log');
+            const logs = JSON.parse(localStorage.getItem('apiLogs') || '[]');
+
+            logDiv.innerHTML = '<div class="log-entry info">--- Stored API Logs ---</div>';
+
+            if (logs.length === 0) {
+                logDiv.innerHTML += '<div class="log-entry">No logs stored yet.</div>';
+            } else {
+                logs.slice(-10).forEach(log => {
+                    const statusClass = log.status === 'success' ? 'log' : 'error';
+                    logDiv.innerHTML += `<div class="log-entry ${statusClass}">[${log.timestamp}] ${log.endpoint} - ${log.status}</div>`;
+                });
+            }
+        }
+
+        function clearAPILogs() {
+            localStorage.removeItem('apiLogs');
+            document.getElementById('api-log').innerHTML = '<div class="log-entry">Logs cleared. Ready to fetch API data...</div>';
+        }
+
+        // ==================== Mini Project 3: Calculator with Error Handling ====================
+        let calcExpression = '';
+
+        function calcInput(value) {
+            calcExpression += value;
+            document.getElementById('calc-display').textContent = calcExpression;
+            document.getElementById('calc-error').style.display = 'none';
+        }
+
+        function calcClear() {
+            calcExpression = '';
+            document.getElementById('calc-display').textContent = '0';
+            document.getElementById('calc-error').style.display = 'none';
+        }
+
+        function calcDelete() {
+            calcExpression = calcExpression.slice(0, -1);
+            document.getElementById('calc-display').textContent = calcExpression || '0';
+        }
+
+        function calcEqual() {
+            const errorDiv = document.getElementById('calc-error');
+            errorDiv.style.display = 'none';
+
+            try {
+                if (!calcExpression) {
+                    throw new Error('Please enter an expression');
+                }
+
+                // Check for division by zero
+                if (calcExpression.includes('/0') && !calcExpression.includes('/0.')) {
+                    // More precise check
+                    const parts = calcExpression.split('/');
+                    for (let i = 1; i < parts.length; i++) {
+                        const divisor = parseFloat(parts[i]);
+                        if (divisor === 0) {
+                            throw new Error('Division by zero is not allowed!');
+                        }
+                    }
+                }
+
+                // Evaluate the expression
+                const result = eval(calcExpression);
+
+                if (!isFinite(result)) {
+                    throw new Error('Result is infinity - check your expression');
+                }
+
+                if (isNaN(result)) {
+                    throw new Error('Invalid mathematical expression');
+                }
+
+                document.getElementById('calc-display').textContent = result;
+                calcExpression = result.toString();
+                console.log(`Calculation: ${calcExpression} = ${result}`);
+
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+                console.error('Calculator Error:', error.message);
+            }
+        }
+
+        // ==================== Mini Project 4: Debugging Dashboard ====================
+        function addDebugLog() {
+            const type = document.getElementById('debug-type').value;
+            const message = document.getElementById('debug-message').value;
+            const displayDiv = document.getElementById('debug-display');
+
+            if (!message) {
+                alert('Please enter a message');
+                return;
+            }
+
+            const timestamp = new Date().toLocaleTimeString();
+
+            // Add to display
+            displayDiv.innerHTML += `<div class="log-entry ${type}">[${timestamp}] [${type.toUpperCase()}] ${message}</div>`;
+
+            // Actual console output
+            switch(type) {
+                case 'log':
+                    console.log(message);
+                    break;
+                case 'info':
+                    console.info(message);
+                    break;
+                case 'warn':
+                    console.warn(message);
+                    break;
+                case 'error':
+                    console.error(message);
+                    break;
+            }
+
+            // Store in localStorage
+            const debugLogs = JSON.parse(localStorage.getItem('debugLogs') || '[]');
+            debugLogs.push({ type, message, timestamp: new Date().toISOString() });
+            localStorage.setItem('debugLogs', JSON.stringify(debugLogs));
+
+            document.getElementById('debug-message').value = '';
+            displayDiv.scrollTop = displayDiv.scrollHeight;
+        }
+
+        function simulateError() {
+            const displayDiv = document.getElementById('debug-display');
+            const timestamp = new Date().toLocaleTimeString();
+
+            try {
+                // Intentionally cause an error
+                const obj = null;
+                obj.someProperty; // This will throw a TypeError
+            } catch (error) {
+                displayDiv.innerHTML += `<div class="log-entry error">[${timestamp}] [SIMULATED ERROR] ${error.name}: ${error.message}</div>`;
+                console.error('Simulated Error:', error);
+
+                // Store error
+                const debugLogs = JSON.parse(localStorage.getItem('debugLogs') || '[]');
+                debugLogs.push({
+                    type: 'error',
+                    message: `${error.name}: ${error.message}`,
+                    timestamp: new Date().toISOString(),
+                    simulated: true
+                });
+                localStorage.setItem('debugLogs', JSON.stringify(debugLogs));
+            }
+
+            displayDiv.scrollTop = displayDiv.scrollHeight;
+        }
+
+        function clearDebugLogs() {
+            localStorage.removeItem('debugLogs');
+            document.getElementById('debug-display').innerHTML = '<div class="log-entry">Debug console cleared...</div>';
+        }
+
+        // ==================== Mini Project 5: Form Validator with Custom Errors ====================
+        // Custom Error Classes
+        class InvalidEmailError extends Error {
+            constructor(message) {
+                super(message);
+                this.name = 'InvalidEmailError';
+            }
+        }
+
+        class WeakPasswordError extends Error {
+            constructor(message) {
+                super(message);
+                this.name = 'WeakPasswordError';
+            }
+        }
+
+        class PasswordMismatchError extends Error {
+            constructor(message) {
+                super(message);
+                this.name = 'PasswordMismatchError';
+            }
+        }
+
+        function validateCustomForm() {
+            const email = document.getElementById('custom-email').value;
+            const password = document.getElementById('custom-password').value;
+            const confirm = document.getElementById('custom-confirm').value;
+
+            const errorDiv = document.getElementById('custom-error');
+            const successDiv = document.getElementById('custom-success');
+            const historyDiv = document.getElementById('validation-history');
+
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            const validationResult = {
+                timestamp: new Date().toISOString(),
+                email: email,
+                status: 'pending'
+            };
+
+            try {
+                // Email validation with custom error
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email) {
+                    throw new InvalidEmailError('Email address is required');
+                }
+                if (!emailRegex.test(email)) {
+                    throw new InvalidEmailError('Invalid email format. Please use format: example@domain.com');
+                }
+
+                // Password strength validation with custom error
+                if (!password) {
+                    throw new WeakPasswordError('Password is required');
+                }
+                if (password.length < 8) {
+                    throw new WeakPasswordError('Password must be at least 8 characters long');
+                }
+                if (!/[A-Z]/.test(password)) {
+                    throw new WeakPasswordError('Password must contain at least one uppercase letter');
+                }
+                if (!/[a-z]/.test(password)) {
+                    throw new WeakPasswordError('Password must contain at least one lowercase letter');
+                }
+                if (!/[0-9]/.test(password)) {
+                    throw new WeakPasswordError('Password must contain at least one number');
+                }
+                if (!/[!@#$%^&*]/.test(password)) {
+                    throw new WeakPasswordError('Password must contain at least one special character (!@#$%^&*)');
+                }
+
+                // Password match validation
+                if (password !== confirm) {
+                    throw new PasswordMismatchError('Passwords do not match');
+                }
+
+                // Success
+                validationResult.status = 'success';
+                successDiv.textContent = 'Validation successful! Form is valid.';
+                successDiv.style.display = 'block';
+                console.log('Form validated successfully');
+
+            } catch (error) {
+                validationResult.status = 'failed';
+                validationResult.errorType = error.name;
+                validationResult.errorMessage = error.message;
+
+                errorDiv.textContent = `[${error.name}] ${error.message}`;
+                errorDiv.style.display = 'block';
+                console.error(`${error.name}:`, error.message);
+            }
+
+            // Store validation history
+            const history = JSON.parse(localStorage.getItem('validationHistory') || '[]');
+            history.push(validationResult);
+            localStorage.setItem('validationHistory', JSON.stringify(history));
+
+            // Update display
+            const statusClass = validationResult.status === 'success' ? 'badge-success' : 'badge-error';
+            historyDiv.innerHTML += `<div class="storage-item">${email || 'No email'} <span class="badge ${statusClass}">${validationResult.status}</span></div>`;
+        }
+
+        function clearCustomForm() {
+            document.getElementById('custom-email').value = '';
+            document.getElementById('custom-password').value = '';
+            document.getElementById('custom-confirm').value = '';
+            document.getElementById('custom-error').style.display = 'none';
+            document.getElementById('custom-success').style.display = 'none';
+        }
+
+        // ==================== Mini Project 6: Error Logging System ====================
+        let errorStats = { errors: 0, warnings: 0, success: 0 };
+
+        function triggerError() {
+            const scenario = document.getElementById('error-scenario').value;
+            const logDiv = document.getElementById('error-log');
+            const timestamp = new Date().toLocaleTimeString();
+
+            try {
+                switch(scenario) {
+                    case 'undefined':
+                        // Access undefined variable
+                        let result = undefinedVariable.property;
+                        break;
+
+                    case 'typeerror':
+                        // Type error
+                        let obj = null;
+                        obj.someMethod();
+                        break;
+
+                    case 'rangeerror':
+                        // Range error
+                        let arr = new Array(-1);
+                        break;
+
+                    case 'syntaxerror':
+                        // JSON parse error
+                        JSON.parse('{ invalid json }');
+                        break;
+
+                    case 'custom':
+                        // Custom application error
+                        throw new Error('Custom Application Error: Something went wrong in the business logic');
+                }
+
+            } catch (error) {
+                errorStats.errors++;
+                updateErrorStats();
+
+                logDiv.innerHTML += `<div class="log-entry error">[${timestamp}] ${error.name}: ${error.message}</div>`;
+                console.error(`Triggered ${error.name}:`, error.message);
+
+                // Store in localStorage
+                const errorLogs = JSON.parse(localStorage.getItem('errorLogs') || '[]');
+                errorLogs.push({
+                    type: error.name,
+                    message: error.message,
+                    scenario: scenario,
+                    timestamp: new Date().toISOString(),
+                    stack: error.stack
+                });
+                localStorage.setItem('errorLogs', JSON.stringify(errorLogs));
+            }
+
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function viewErrorStats() {
+            const logDiv = document.getElementById('error-log');
+            const errorLogs = JSON.parse(localStorage.getItem('errorLogs') || '[]');
+
+            logDiv.innerHTML = '<div class="log-entry info">--- Error Statistics ---</div>';
+
+            // Count error types
+            const errorTypes = {};
+            errorLogs.forEach(log => {
+                errorTypes[log.type] = (errorTypes[log.type] || 0) + 1;
+            });
+
+            logDiv.innerHTML += `<div class="log-entry">Total Errors Logged: ${errorLogs.length}</div>`;
+
+            for (const [type, count] of Object.entries(errorTypes)) {
+                logDiv.innerHTML += `<div class="log-entry warn">${type}: ${count} occurrences</div>`;
+            }
+
+            if (errorLogs.length > 0) {
+                logDiv.innerHTML += '<div class="log-entry info">--- Recent Errors ---</div>';
+                errorLogs.slice(-5).forEach(log => {
+                    logDiv.innerHTML += `<div class="log-entry error">[${log.timestamp}] ${log.type}</div>`;
+                });
+            }
+
+            errorStats.success++;
+            updateErrorStats();
+        }
+
+        function clearErrorLogs() {
+            localStorage.removeItem('errorLogs');
+            errorStats = { errors: 0, warnings: 0, success: 0 };
+            updateErrorStats();
+            document.getElementById('error-log').innerHTML = '<div class="log-entry">Error logs cleared. System ready...</div>';
+        }
+
+        function updateErrorStats() {
+            document.getElementById('error-count').textContent = errorStats.errors;
+            document.getElementById('warn-count').textContent = errorStats.warnings;
+            document.getElementById('success-count').textContent = errorStats.success;
+        }
+
+        // Initialize stats on page load
+        window.onload = function() {
+            const errorLogs = JSON.parse(localStorage.getItem('errorLogs') || '[]');
+            errorStats.errors = errorLogs.length;
+            updateErrorStats();
+
+            // Load validation history
+            const validationHistory = JSON.parse(localStorage.getItem('validationHistory') || '[]');
+            const historyDiv = document.getElementById('validation-history');
+            validationHistory.slice(-5).forEach(item => {
+                const statusClass = item.status === 'success' ? 'badge-success' : 'badge-error';
+                historyDiv.innerHTML += `<div class="storage-item">${item.email || 'No email'} <span class="badge ${statusClass}">${item.status}</span></div>`;
+            });
+        };
+    </script>
+</body>
+</html>
